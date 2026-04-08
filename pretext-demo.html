@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pretext Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #d8dbe0;
+      --panel: #f7f8fa;
+      --panel-alt: #eef1f4;
+      --text: #111317;
+      --muted: #5f6672;
+      --accent: #232830;
+      --line: rgba(17, 19, 23, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(119, 127, 139, 0.18), transparent 24%),
+        radial-gradient(circle at left top, rgba(34, 39, 46, 0.18), transparent 28%),
+        var(--bg);
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .topbar a {
+      color: inherit;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: rgba(250, 251, 252, 0.62);
+      border-radius: 999px;
+      padding: 10px 16px;
+    }
+
+    .hero,
+    .panel {
+      background: rgba(245, 246, 248, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 28px;
+      box-shadow: 0 22px 56px rgba(17, 19, 23, 0.1);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      line-height: 0.95;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 56rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .controls {
+      display: grid;
+      gap: 18px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .field textarea,
+    .field input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel-alt);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .field textarea {
+      min-height: 220px;
+      resize: vertical;
+      padding: 16px;
+      line-height: 1.65;
+    }
+
+    .field input[type="range"] {
+      accent-color: var(--accent);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--panel-alt);
+      border: 1px solid var(--line);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .stat strong {
+      font-size: 1.5rem;
+    }
+
+    .preview {
+      display: grid;
+      gap: 14px;
+    }
+
+    .preview-box {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--panel-alt);
+      padding: 18px;
+    }
+
+    .preview-box h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    .text-frame {
+      width: var(--frame-width, 320px);
+      min-height: 80px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: #fbfcfd;
+      border: 1px dashed rgba(17, 19, 23, 0.18);
+      line-height: var(--line-height, 28px);
+      overflow-wrap: break-word;
+    }
+
+    .mini-note {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <a href="./index.html">Back to Portfolio</a>
+      <a href="https://github.com/chenglou/pretext" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+
+    <section class="hero">
+      <h1>Pretext integration demo</h1>
+      <p>
+        This page shows the right use case for Pretext: measure multiline text in JavaScript before asking the browser to reflow the page.
+        That makes it useful for virtualization, feed cards, masonry-like layouts, and dynamic text UIs.
+      </p>
+    </section>
+
+    <div class="grid">
+      <section class="panel controls">
+        <div class="field">
+          <label for="sourceText">Text</label>
+          <textarea id="sourceText">这个实验页会在你输入文本、改变宽度或行高时，先用 Pretext 进行预处理和纯算术布局，再把结果显示出来。 It is especially helpful when you have many cards or messages on screen and you want reliable height prediction before full DOM layout.</textarea>
+        </div>
+        <div class="field">
+          <label for="widthRange">Width: <span id="widthValue">320</span>px</label>
+          <input id="widthRange" type="range" min="220" max="560" step="4" value="320">
+        </div>
+        <div class="field">
+          <label for="lineHeightRange">Line Height: <span id="lineHeightValue">28</span>px</label>
+          <input id="lineHeightRange" type="range" min="20" max="40" step="1" value="28">
+        </div>
+        <div class="stat-grid">
+          <div class="stat">
+            <span>Predicted Height</span>
+            <strong id="predictedHeight">0px</strong>
+          </div>
+          <div class="stat">
+            <span>Predicted Lines</span>
+            <strong id="predictedLines">0</strong>
+          </div>
+          <div class="stat">
+            <span>Actual DOM Height</span>
+            <strong id="actualHeight">0px</strong>
+          </div>
+          <div class="stat">
+            <span>Delta</span>
+            <strong id="deltaValue">0px</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel preview">
+        <div class="preview-box">
+          <h2>Measured with Pretext</h2>
+          <div class="text-frame" id="measuredFrame">
+            <p class="mini-note" id="summaryText">Preparing text layout...</p>
+          </div>
+        </div>
+        <div class="preview-box">
+          <h2>Rendered paragraph</h2>
+          <div class="text-frame" id="renderFrame">
+            <div id="renderedText"></div>
+          </div>
+        </div>
+        <p class="mini-note">
+          This demo still reads the actual DOM height once for comparison, but the key optimization is that repeated width changes only rerun
+          Pretext's cheap <code>layout()</code> path after a one-time <code>prepare()</code>.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="./pretext-demo.js"></script>
+</body>
+</html>

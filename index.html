@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Portfolio Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <nav class="topbar">
+        <a class="brand" href="#top">NYKAVIS</a>
+        <div class="topbar-actions">
+          <button id="langToggle" class="ghost-button" type="button" aria-label="Switch language">EN</button>
+          <a class="ghost-button" href="#contact" data-i18n="navContact">联系我</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid" id="top">
+        <section class="hero-copy">
+          <p class="eyebrow" data-i18n="eyebrow">有点意思的个人网站</p>
+          <h1 data-i18n="heroTitle">认真敲每个代码，<br>认真讲每个故事。</h1>
+          <p class="hero-text" data-i18n="heroText">
+            如果感兴趣，就继续向下阅读吧。
+          </p>
+          <div class="cta-row">
+            <a class="primary-button" href="./resume.html" target="_blank" rel="noreferrer" data-i18n="viewResume">在线查看简历</a>
+            <a class="secondary-button" href="./assets/Resume_CHN.pdf" download="Resume_CHN.pdf" id="downloadResumeBtn" data-i18n="downloadResume">下载 PDF 简历</a>
+            <a class="secondary-button" href="./pretext-demo.html" data-i18n="openPretextDemo">打开 Pretext Demo</a>
+          </div>
+        </section>
+
+        <aside class="hero-card">
+          <img class="profile-image" src="./assets/Profile.jpg" alt="Profile portrait">
+          <div class="hero-card-content">
+            <h2 data-i18n="profileName">任宸扬</h2>
+            <p data-i18n="profileRole">Data Science / Analytics / Risk Modeling</p>
+            <ul class="meta-list">
+              <li data-i18n="metaLocation">地点：New York / Open to opportunities</li>
+              <li data-i18n="metaEmail">邮箱：cr3417@columbia.edu</li>
+              <li data-i18n="metaStatus">状态：开放面试与交流</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel intro-panel">
+        <div class="section-heading">
+          <p class="section-kicker" data-i18n="aboutKicker">About Me</p>
+          <h2 data-i18n="aboutTitle">我在数据、建模和业务问题之间搭桥</h2>
+        </div>
+        <div class="intro-grid">
+          <article class="intro-card accent">
+            <p data-i18n="aboutBody1">
+              我正在把数据科学、分析建模和风险管理结合起来，关注的不只是模型表现本身，也包括它如何真正服务业务决策。
+            </p>
+          </article>
+          <article class="intro-card">
+            <p data-i18n="aboutBody2">
+              从信用风险、因子预测到数据管道与实时接口，我更喜欢把问题拆开、把方法跑通，再把结果讲清楚。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <p class="section-kicker" data-i18n="skillsKicker">Capabilities</p>
+          <h2 data-i18n="skillsTitle">我在简历里最稳定呈现出来的几种能力</h2>
+        </div>
+        <div class="chip-row" id="skillFilters">
+          <button class="chip active" type="button" data-filter="all" data-i18n="filterAll">全部</button>
+          <button class="chip" type="button" data-filter="modeling" data-i18n="filterFrontend">建模</button>
+          <button class="chip" type="button" data-filter="data" data-i18n="filterProduct">数据工程</button>
+          <button class="chip" type="button" data-filter="business" data-i18n="filterDelivery">业务落地</button>
+        </div>
+        <div class="card-grid" id="skillCards">
+          <article class="skill-card" data-category="modeling">
+            <p class="card-index">01</p>
+            <h3 data-i18n="card1Title">风险建模与机器学习</h3>
+            <p data-i18n="card1Body">做过信用风险、违约预测与因子预测相关项目，使用过 XGBoost、LSTM、ARIMA、VAR、Elastic Net 等方法。</p>
+          </article>
+          <article class="skill-card" data-category="data">
+            <p class="card-index">02</p>
+            <h3 data-i18n="card2Title">数据处理与工程实现</h3>
+            <p data-i18n="card2Body">熟悉 Python、pandas、PySpark、SQL、GCP，也做过 ETL、RESTful API、WebSocket 和 Redis 相关实践。</p>
+          </article>
+          <article class="skill-card" data-category="business">
+            <p class="card-index">03</p>
+            <h3 data-i18n="card3Title">指标意识与业务解释</h3>
+            <p data-i18n="card3Body">我会把 AUC、KS、Brier Score、IC、Precision-Recall AUC 这类结果放回业务语境里，而不是只停留在模型分数上。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel timeline-panel">
+        <div class="section-heading">
+          <p class="section-kicker" data-i18n="timelineKicker">Highlights</p>
+          <h2 data-i18n="timelineTitle">从教育背景到项目经历的简要切面</h2>
+        </div>
+        <div class="timeline-tabs">
+          <button class="timeline-tab active" type="button" data-target="education" data-i18n="tabEducation">教育</button>
+          <button class="timeline-tab" type="button" data-target="project" data-i18n="tabProject">项目</button>
+          <button class="timeline-tab" type="button" data-target="values" data-i18n="tabValues">优势</button>
+        </div>
+        <div class="timeline-content">
+          <article class="timeline-pane active" data-pane="education">
+            <h3 data-i18n="educationTitle">教育背景</h3>
+            <p data-i18n="educationBody">研究生阶段就读于 Columbia University（09/2024-12/2025，GPA 3.96/4.0），本科阶段 GPA 为 3.71/4.0。我的学习路径整体围绕数据分析、建模与商业问题展开。</p>
+          </article>
+          <article class="timeline-pane" data-pane="project">
+            <h3 data-i18n="projectTitle">代表项目</h3>
+            <p data-i18n="projectBody">代表性项目覆盖信用风险与违约预测、因子预测、时间序列分析以及数据管道搭建。我在简历中的项目里多次围绕 AUC、KS、Brier Score、IC 等指标完成模型改进和效果验证。</p>
+          </article>
+          <article class="timeline-pane" data-pane="values">
+            <h3 data-i18n="valuesTitle">我的优势</h3>
+            <p data-i18n="valuesBody">我更擅长把问题拆成可落地的分析步骤：先理解业务，再整理数据，再选择模型，最后把结果讲成可以支持决策的语言。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <p class="section-kicker" data-i18n="pretextKicker">Performance</p>
+          <h2 data-i18n="pretextTitle">Pretext 更适合放在哪里</h2>
+        </div>
+        <div class="intro-grid">
+          <article class="intro-card accent">
+            <p data-i18n="pretextBody1">
+              它适合解决大量动态文本卡片、消息流、瀑布流或可视化标签布局中的“文本高度预估”问题，避免频繁触发 DOM reflow。
+            </p>
+          </article>
+          <article class="intro-card">
+            <p data-i18n="pretextBody2">
+              对这个招聘网站来说，更合理的用法是把它用于某些文本密集模块，而不是替代整个页面渲染架构。我已经给你接入了一个独立 demo 页面。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel contact-panel" id="contact">
+        <div class="section-heading">
+          <p class="section-kicker" data-i18n="contactKicker">Contact</p>
+          <h2 data-i18n="contactTitle">如果你觉得合适，欢迎随时联系我</h2>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:cr3417@columbia.edu">
+            <span data-i18n="contactEmailLabel">邮箱</span>
+            <strong>cr3417@columbia.edu</strong>
+          </a>
+          <a class="contact-card" href="tel:+8615611126901">
+            <span data-i18n="contactLinkedinLabel">电话</span>
+            <strong data-i18n="contactLinkedinValue">+86 156 1112 6901</strong>
+          </a>
+          <button class="contact-card copy-card" type="button" id="copyWechat">
+            <span data-i18n="contactWechatLabel">邮箱快捷复制</span>
+            <strong id="copyLabel" data-i18n="contactWechatValue">点击复制邮箱地址</strong>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
